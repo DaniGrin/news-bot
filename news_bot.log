@@ -710,3 +710,25 @@
 [2026-12-03 21:23:38]   [blend] holding 6 positions, next rebalance in 6 days
 [2026-12-03 21:23:38]   [blend] equity $9886.50 realized (-1.13%)  |  $10304.91 mark-to-market (+3.05%)  |  6 open
 [2026-12-03 21:23:38] === tick done ===
+[2026-12-04 09:43:03] ====================================================================================================
+[2026-12-04 09:43:03] === NEWS BOT tick | 15 assets | K=3/side | risk 0.75%/leg | R=3.0xATR | rebal 10d ===
+[2026-12-04 09:43:06]   latest CLOSED bar date: 2026-12-03   (15 assets priced)
+[2026-12-04 09:43:06]   news BTC-USD    score -0.76   pos   3  neg  22   headlines 24/26
+[2026-12-04 09:43:08]   news ETH-USD    score -0.50   pos   5  neg  15   headlines 33/42
+[2026-12-04 09:43:09]   news SOL-USD    score +0.00   pos  22  neg  22   headlines 52/60
+[2026-12-04 09:43:10]   news DOGE-USD   score +0.00   pos   1  neg   1   headlines 12/16
+[2026-12-04 09:43:11]   news SPY        score -0.15   pos  11  neg  15   headlines 49/60
+[2026-12-04 09:43:12]   news QQQ        score +0.08   pos  13  neg  11   headlines 48/55
+[2026-12-04 09:43:14]   news IWM        score +1.00   pos   1  neg   0   headlines  5/ 5
+[2026-12-04 09:43:15]   news SMH        score +0.42   pos  22  neg   9   headlines 28/32
+[2026-12-04 09:43:16]   news FXI        score +0.20   pos   3  neg   2   headlines  3/ 3
+[2026-12-04 09:43:17]   news EEM        score +1.00   pos   1  neg   0   headlines  7/ 7
+[2026-12-04 09:43:18]   news GLD        score +0.00   pos  15  neg  15   headlines 23/32
+[2026-12-04 09:43:20]   news SLV        score +0.50   pos  15  neg   5   headlines 20/26
+[2026-12-04 09:43:21]   news USO        score +0.00   pos  16  neg  16   headlines 36/43
+[2026-12-04 09:43:22]   news TLT        score +0.17   pos  24  neg  17   headlines 43/43
+[2026-12-04 09:43:23]   news UUP        score +0.51   pos  31  neg  10   headlines 42/46
+[2026-12-04 09:43:24]   [news ] 2026-12-03 already processed - skipping
+[2026-12-04 09:43:24]   [mom  ] 2026-12-03 already processed - skipping
+[2026-12-04 09:43:24]   [blend] 2026-12-03 already processed - skipping
+[2026-12-04 09:43:24] === tick done ===
