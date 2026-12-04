@@ -135,12 +135,17 @@ def headlines(query, cutoff=None, timeout=25):
     """Google News RSS - free, keyless, works from GitHub Actions. The 48 hours of headlines that ended at
     `cutoff`, the moment the entry price was set. A run that happens hours later must not read news the
     entry price could not have reflected."""
-    u = ("https://news.google.com/rss/search?q=%s+when:7d&hl=en-US&gl=US&ceid=US:en"
-         % urllib.parse.quote(query))
-    raw = urllib.request.urlopen(urllib.request.Request(u, headers=UA),
-                                 timeout=timeout).read().decode("utf8", "ignore")
-    out = []
-    for item in re.findall(r"<item>(.*?)</item>", raw, re.S):
+    # Google returns a different sample for each look-back window, and the longer ones thin out for niche
+    # topics (EEM: 7 headlines from the 7-day feed, 75 from the union of three), so ask for all three.
+    raws = []
+    for span in ("2d", "3d", "7d"):
+        u = ("https://news.google.com/rss/search?q=%s+when:%s&hl=en-US&gl=US&ceid=US:en"
+             % (urllib.parse.quote(query), span))
+        raws.append(urllib.request.urlopen(urllib.request.Request(u, headers=UA),
+                                           timeout=timeout).read().decode("utf8", "ignore"))
+        time.sleep(0.3)
+    out, seen = [], set()
+    for item in [i for raw in raws for i in re.findall(r"<item>(.*?)</item>", raw, re.S)]:
         m = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", item, re.S)
         pub = re.search(r"<pubDate>(.*?)</pubDate>", item, re.S)
         if not m or not pub:
@@ -150,10 +155,11 @@ def headlines(query, cutoff=None, timeout=25):
         if cutoff is not None and not (cutoff - datetime.timedelta(hours=48) <= when <= cutoff):
             continue
         x = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
-        if not x or x == "Google News" or x.lower().startswith(query.lower()[:12]):
+        if not x or x == "Google News" or x.lower().startswith(query.lower()[:12]) or x in seen:
             continue
+        seen.add(x)
         out.append(x)
-    return out[:60]
+    return out[:100]
 
 
 def tone(titles):
