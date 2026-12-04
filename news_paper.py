@@ -31,7 +31,7 @@ EXITS - the step-trail, the one mechanism we validated on daily bars:
   python news_paper.py --once                 # one daily tick (what GitHub Actions runs)
   python news_paper.py --dry                  # fetch + score + rank, trade nothing
 """
-import os, sys, re, json, math, time, html, argparse, traceback, datetime
+import os, sys, re, json, math, time, html, argparse, traceback, datetime, email.utils
 import urllib.request, urllib.parse
 import numpy as np, pandas as pd, yfinance as yf
 
@@ -123,19 +123,33 @@ def save_state(arm, s):
 
 
 # ---------------------------------------------------------------- news
-def headlines(query, timeout=25):
-    """Google News RSS - free, keyless, works from GitHub Actions. Last 2 days of headlines."""
-    u = ("https://news.google.com/rss/search?q=%s+when:2d&hl=en-US&gl=US&ceid=US:en"
+def bar_cutoff(tkr, bar_date):
+    """UTC moment the bar behind the entry price ended: 00:00 UTC for crypto, 16:00 New York for the rest."""
+    d = datetime.date.fromisoformat(bar_date)
+    if tkr.endswith("-USD"):
+        return datetime.datetime.combine(d + datetime.timedelta(days=1), datetime.time(0, 0))
+    return pd.Timestamp("%s 16:00" % d, tz="America/New_York").tz_convert("UTC").tz_localize(None).to_pydatetime()
+
+
+def headlines(query, cutoff=None, timeout=25):
+    """Google News RSS - free, keyless, works from GitHub Actions. The 48 hours of headlines that ended at
+    `cutoff`, the moment the entry price was set. A run that happens hours later must not read news the
+    entry price could not have reflected."""
+    u = ("https://news.google.com/rss/search?q=%s+when:7d&hl=en-US&gl=US&ceid=US:en"
          % urllib.parse.quote(query))
     raw = urllib.request.urlopen(urllib.request.Request(u, headers=UA),
                                  timeout=timeout).read().decode("utf8", "ignore")
-    t = re.findall(r"<title><!\[CDATA\[(.*?)\]\]></title>", raw, re.S)
-    if not t:
-        t = re.findall(r"<title>(.*?)</title>", raw, re.S)
     out = []
-    for x in t:
-        x = html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
-        # drop the feed's own titles and the query echo
+    for item in re.findall(r"<item>(.*?)</item>", raw, re.S):
+        m = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", item, re.S)
+        pub = re.search(r"<pubDate>(.*?)</pubDate>", item, re.S)
+        if not m or not pub:
+            continue                                   # no publish time: cannot prove it was known, so skip
+        when = email.utils.parsedate_to_datetime(pub.group(1).strip())
+        when = when.astimezone(datetime.timezone.utc).replace(tzinfo=None) if when.tzinfo else when
+        if cutoff is not None and not (cutoff - datetime.timedelta(hours=48) <= when <= cutoff):
+            continue
+        x = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
         if not x or x == "Google News" or x.lower().startswith(query.lower()[:12]):
             continue
         out.append(x)
@@ -160,11 +174,11 @@ def tone(titles):
     return s, p, n, used, len(titles)
 
 
-def gather_news(tickers):
+def gather_news(tickers, cutoffs=None):
     rows = {}
     for t in tickers:
         try:
-            h = headlines(UNIVERSE[t])
+            h = headlines(UNIVERSE[t], (cutoffs or {}).get(t))
             s, p, n, used, tot = tone(h)
             rows[t] = {"score": s, "pos": p, "neg": n, "used": used, "total": tot}
             log("  news %-9s  score %+5.2f   pos %3d  neg %3d   headlines %2d/%2d"
@@ -203,7 +217,9 @@ def gather_prices(tickers):
     for t in tickers:
         try:
             sub = d[t] if isinstance(d.columns, pd.MultiIndex) else d
-            sub = sub.rename(columns=str.lower)[["high", "low", "close"]].dropna()
+            sub = sub.rename(columns=str.lower)[["open", "high", "low", "close"]]
+            sub = sub.dropna(subset=["high", "low", "close"])
+            sub["open"] = sub["open"].fillna(sub["close"])
             sub = closed_only(sub, t)
             if len(sub) < 70:
                 log("  price %-9s only %d bars - skipped" % (t, len(sub)))
@@ -271,12 +287,12 @@ def manage_stops(s, prices, arm, done):
             p["checked"] = day
             if p["side"] == 1:
                 if q.low <= p["stop"]:
-                    close_pos(s, tkr, p["stop"], "stop", arm)
+                    close_pos(s, tkr, min(p["stop"], float(q.open)), "stop", arm)     # never better than the open
                     break
                 p["peak"] = max(p["peak"], (float(q.high) - p["entry"]) / p["R"])
             else:
                 if q.high >= p["stop"]:
-                    close_pos(s, tkr, p["stop"], "stop", arm)
+                    close_pos(s, tkr, max(p["stop"], float(q.open)), "stop", arm)
                     break
                 p["peak"] = max(p["peak"], (p["entry"] - float(q.low)) / p["R"])
             lvl = math.floor(p["peak"] - 2.0) if p["peak"] >= 2.0 else -1.0
@@ -374,7 +390,8 @@ def main():
     day = max(q["date"] for q in prices.values())
     log("  latest CLOSED bar date: %s   (%d assets priced)" % (day, len(prices)))
 
-    news = gather_news([t for t in tickers if t in prices])
+    cutoffs = {t: bar_cutoff(t, prices[t]["date"]) for t in prices}
+    news = gather_news([t for t in tickers if t in prices], cutoffs)
     news_z = zscore({t: news[t]["score"] for t in news})
     mom_z = zscore({t: prices[t]["mom"] for t in prices})
     ranks = {arm: rank_for(arm, news_z, mom_z) for arm in ARMS}
