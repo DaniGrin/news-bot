@@ -137,13 +137,21 @@ def headlines(query, cutoff=None, timeout=25):
     entry price could not have reflected."""
     # Google returns a different sample for each look-back window, and the longer ones thin out for niche
     # topics (EEM: 7 headlines from the 7-day feed, 75 from the union of three), so ask for all three.
-    raws = []
+    raws, last = [], None
     for span in ("2d", "3d", "7d"):
         u = ("https://news.google.com/rss/search?q=%s+when:%s&hl=en-US&gl=US&ceid=US:en"
              % (urllib.parse.quote(query), span))
-        raws.append(urllib.request.urlopen(urllib.request.Request(u, headers=UA),
-                                           timeout=timeout).read().decode("utf8", "ignore"))
-        time.sleep(0.3)
+        for attempt in range(4):                       # Google answers 429 when asked too fast: back off and retry
+            try:
+                raws.append(urllib.request.urlopen(urllib.request.Request(u, headers=UA),
+                                                   timeout=timeout).read().decode("utf8", "ignore"))
+                break
+            except Exception as ex:
+                last = ex
+                time.sleep(3 * (attempt + 1))
+        time.sleep(0.8)
+    if not raws:
+        raise RuntimeError("all three feeds failed: %s" % last)
     out, seen = [], set()
     for item in [i for raw in raws for i in re.findall(r"<item>(.*?)</item>", raw, re.S)]:
         m = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", item, re.S)
