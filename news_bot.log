@@ -924,3 +924,52 @@
 [2026-12-11 11:27:26]   [blend] holding 6 positions, next rebalance in 11 days
 [2026-12-11 11:27:26]   [blend] equity $9886.50 realized (-1.13%)  |  $10455.55 mark-to-market (+4.56%)  |  6 open
 [2026-12-11 11:27:26] === tick done ===
+[2026-12-12 11:44:24] ====================================================================================================
+[2026-12-12 11:44:24] === NEWS BOT tick | 15 assets | K=3/side | risk 0.75%/leg | R=3.0xATR | rebal 10d ===
+[2026-12-12 11:44:28]   latest CLOSED bar date: 2026-12-11   (15 assets priced)
+[2026-12-12 11:44:32]   news BTC-USD    score -0.71   pos   2  neg  12   headlines 39/49
+[2026-12-12 11:44:36]   news ETH-USD    score -0.33   pos   6  neg  12   headlines 31/41
+[2026-12-12 11:44:41]   news SOL-USD    score -0.35   pos  10  neg  21   headlines 85/97
+[2026-12-12 11:44:46]   news DOGE-USD   score +0.23   pos   8  neg   5   headlines 42/49
+[2026-12-12 11:44:50]   news SPY        score -0.36   pos  22  neg  47   headlines 67/81
+[2026-12-12 11:44:58]   news QQQ        score -0.37   pos  29  neg  63   headlines 91/98
+[2026-12-12 11:45:03]   news IWM        score -0.59   pos   6  neg  23   headlines 38/39
+[2026-12-12 11:45:07]   news SMH        score +0.13   pos  58  neg  45   headlines 82/83
+[2026-12-12 11:45:12]   news FXI        score -0.28   pos  14  neg  25   headlines 53/57
+[2026-12-12 11:45:16]   news EEM        score -0.04   pos  13  neg  14   headlines 66/68
+[2026-12-12 11:45:21]   news GLD        score -0.42   pos   9  neg  22   headlines 36/42
+[2026-12-12 11:45:26]   news SLV        score -0.37   pos  11  neg  24   headlines 55/66
+[2026-12-12 11:45:31]   news USO        score -0.32   pos  39  neg  76   headlines 84/94
+[2026-12-12 11:45:36]   news TLT        score -0.21   pos  30  neg  46   headlines 84/87
+[2026-12-12 11:45:40]   news UUP        score +0.03   pos  48  neg  45   headlines 79/100
+[2026-12-12 11:45:41]   [news ] LONG  DOGE-USD(+2.00), SMH(+1.58), UUP(+1.20)
+[2026-12-12 11:45:41]   [news ] SHORT GLD(-0.62), IWM(-1.30), BTC-USD(-1.82)
+[2026-12-12 11:45:41]   [news ] EXIT  DOGE-USD  SHORT @     0.0473  rotated   PnL   +144.56  equity  10091.27  (WR 6/11)
+[2026-12-12 11:45:41]   [news ] EXIT  QQQ       SHORT @   640.5700  rotated   PnL     -8.46  equity  10082.81  (WR 6/12)
+[2026-12-12 11:45:41]   [news ] EXIT  IWM       LONG  @   263.2500  rotated   PnL    -25.14  equity  10057.67  (WR 6/13)
+[2026-12-12 11:45:41]   [news ] EXIT  FXI       SHORT @    31.4600  rotated   PnL     -9.36  equity  10048.31  (WR 6/14)
+[2026-12-12 11:45:41]   [news ] ENTER DOGE-USD  LONG  @     0.0473  R   0.0104  qty  7216.0810  stop     0.0369
+[2026-12-12 11:45:41]   [news ] ENTER IWM       SHORT @   263.2500  R  15.2585  qty     4.9390  stop   278.5085
+[2026-12-12 11:45:41]   [news ] ENTER SMH       LONG  @   427.0300  R  73.6666  qty     1.0230  stop   353.3634
+[2026-12-12 11:45:41]   [news ] ENTER GLD       SHORT @   340.7900  R  23.6359  qty     3.1885  stop   364.4259
+[2026-12-12 11:45:41]   [news ] ENTER BTC-USD   SHORT @ 46930.4453  R 10709.8795  qty     0.0070  stop 57640.3248
+[2026-12-12 11:45:41]   [news ] equity $10048.31 realized (+0.48%)  |  $10293.41 mark-to-market (+2.93%)  |  6 open
+[2026-12-12 11:45:41]   [mom  ] LONG  UUP(+1.42), TLT(+1.19), SPY(+0.79)
+[2026-12-12 11:45:41]   [mom  ] SHORT DOGE-USD(-1.41), BTC-USD(-1.42), SOL-USD(-1.68)
+[2026-12-12 11:45:41]   [mom  ] EXIT  SLV       SHORT @    39.3200  rotated   PnL   +132.40  equity  10048.30  (WR 2/5)
+[2026-12-12 11:45:41]   [mom  ] EXIT  USO       LONG  @   128.8700  rotated   PnL    -55.68  equity   9992.62  (WR 2/6)
+[2026-12-12 11:45:41]   [mom  ] ENTER BTC-USD   SHORT @ 46930.4453  R 10709.8795  qty     0.0070  stop 57640.3248
+[2026-12-12 11:45:41]   [mom  ] ENTER SPY       LONG  @   705.2900  R  38.8733  qty     1.9279  stop   666.4166
+[2026-12-12 11:45:41]   [mom  ] equity $9992.62 realized (-0.07%)  |  $10492.12 mark-to-market (+4.92%)  |  6 open
+[2026-12-12 11:45:41]   [blend] LONG  UUP(+1.31), SMH(+0.73), TLT(+0.71)
+[2026-12-12 11:45:41]   [blend] SHORT ETH-USD(-0.78), SOL-USD(-1.02), BTC-USD(-1.62)
+[2026-12-12 11:45:41]   [blend] EXIT  USO       LONG  @   128.8700  rotated   PnL    -56.49  equity   9830.02  (WR 3/7)
+[2026-12-12 11:45:41]   [blend] EXIT  DOGE-USD  SHORT @     0.0473  rotated   PnL   +143.58  equity   9973.59  (WR 4/8)
+[2026-12-12 11:45:41]   [blend] EXIT  IWM       LONG  @   263.2500  rotated   PnL    -24.80  equity   9948.80  (WR 4/9)
+[2026-12-12 11:45:41]   [blend] EXIT  SLV       SHORT @    39.3200  rotated   PnL    -30.16  equity   9918.64  (WR 4/10)
+[2026-12-12 11:45:41]   [blend] ENTER TLT       LONG  @    81.7800  R   2.3086  qty    32.2230  stop    79.4714
+[2026-12-12 11:45:41]   [blend] ENTER SMH       LONG  @   427.0300  R  73.6666  qty     1.0098  stop   353.3634
+[2026-12-12 11:45:41]   [blend] ENTER SOL-USD   SHORT @    57.2734  R  13.7026  qty     5.4289  stop    70.9760
+[2026-12-12 11:45:41]   [blend] ENTER BTC-USD   SHORT @ 46930.4453  R 10709.8795  qty     0.0069  stop 57640.3248
+[2026-12-12 11:45:41]   [blend] equity $9918.64 realized (-0.81%)  |  $10390.48 mark-to-market (+3.90%)  |  6 open
+[2026-12-12 11:45:41] === tick done ===
