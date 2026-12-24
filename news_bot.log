@@ -1145,3 +1145,28 @@
 [2026-12-23 02:03:16]   [mom  ] 2026-12-21 already processed - skipping
 [2026-12-23 02:03:16]   [blend] 2026-12-21 already processed - skipping
 [2026-12-23 02:03:16] === tick done ===
+[2026-12-24 02:17:26] ====================================================================================================
+[2026-12-24 02:17:26] === NEWS BOT tick | 15 assets | K=3/side | risk 0.75%/leg | R=3.0xATR | rebal 10d ===
+[2026-12-24 02:17:29]   latest CLOSED bar date: 2026-12-22   (15 assets priced)
+[2026-12-24 02:17:33]   news BTC-USD    score +0.54   pos  10  neg   3   headlines 20/20
+[2026-12-24 02:17:38]   news ETH-USD    score +0.33   pos   6  neg   3   headlines 26/33
+[2026-12-24 02:17:42]   news SOL-USD    score -0.04   pos  12  neg  13   headlines 52/59
+[2026-12-24 02:17:47]   news DOGE-USD   score -0.26   pos   7  neg  12   headlines 35/47
+[2026-12-24 02:17:52]   news SPY        score +0.03   pos  19  neg  18   headlines 40/42
+[2026-12-24 02:17:56]   news QQQ        score -0.14   pos  28  neg  37   headlines 66/71
+[2026-12-24 02:18:01]   news IWM        score +0.14   pos   4  neg   3   headlines 16/18
+[2026-12-24 02:18:05]   news SMH        score -0.52   pos  12  neg  38   headlines 55/58
+[2026-12-24 02:18:10]   news FXI        score +0.07   pos  22  neg  19   headlines 44/45
+[2026-12-24 02:18:15]   news EEM        score +0.38   pos  11  neg   5   headlines 52/53
+[2026-12-24 02:18:19]   news GLD        score +0.11   pos   5  neg   4   headlines 13/16
+[2026-12-24 02:18:24]   news SLV        score -0.11   pos   8  neg  10   headlines 26/34
+[2026-12-24 02:18:29]   news USO        score -0.04   pos  24  neg  26   headlines 51/54
+[2026-12-24 02:18:33]   news TLT        score +0.10   pos  39  neg  32   headlines 73/75
+[2026-12-24 02:18:38]   news UUP        score +0.11   pos  34  neg  27   headlines 53/65
+[2026-12-24 02:18:38]   [news ] holding 5 positions, next rebalance in 4 days
+[2026-12-24 02:18:38]   [news ] equity $10178.66 realized (+1.79%)  |  $10240.07 mark-to-market (+2.40%)  |  5 open
+[2026-12-24 02:18:38]   [mom  ] holding 5 positions, next rebalance in 4 days
+[2026-12-24 02:18:38]   [mom  ] equity $10122.97 realized (+1.23%)  |  $10308.54 mark-to-market (+3.09%)  |  5 open
+[2026-12-24 02:18:39]   [blend] holding 5 positions, next rebalance in 4 days
+[2026-12-24 02:18:39]   [blend] equity $10048.99 realized (+0.49%)  |  $10179.54 mark-to-market (+1.80%)  |  5 open
+[2026-12-24 02:18:39] === tick done ===
